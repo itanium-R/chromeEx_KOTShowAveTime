@@ -1,9 +1,10 @@
 {
   "name": "KOT-showAveTime",
   "manifest_version": 3,
-  "version": "1.4",
+  "version": "1.5",
+  "description": "KING OF TIMEの月別勤怠画面に、平均勤務時間・超過見込・残業見込を表示します。",
   "action": {
-    "default_title": "BackgroundColor"
+    "default_title": "KOT-showAveTime"
   },
 
   "icons": {

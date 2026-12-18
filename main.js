@@ -10,8 +10,8 @@ const OVER_MARK_SCHEDULED    = 30;  // 所定時間からの目印（所定 +30h
 const METER_HEADROOM         = 75;  // メーターの上限（基準 + これ）
 
 // 各段に添える運用上の注意
-const NOTE_BASE      = '基準を ' + OVER_MARK_BASE + ' 時間超過しそうな場合は上長への申請が必要';
-const NOTE_SCHEDULED = '所定時間外労働（超過分）の時間は残業代の計算に用いられる';
+const NOTE_BASE      = '基準時間から ' + OVER_MARK_BASE + ' 時間超過した位置に目印を表示';
+const NOTE_SCHEDULED = '所定時間は月の平日数 × 8時間で計算';
 
 const COLOR = {
     within   : '#4a6ea8',  // 基準内・所定内
@@ -118,9 +118,12 @@ function showAveTime() {
     if(isThisMonth) {
         const savingTime = getHourMinuterStr(workTime - summary.nowBasis);
         if(!isNaN(savingTime)) {
+            const overtime = getHourMinuterStr(Math.max(0, projected - baseTime));
             WORK_TIME_DIF_ELM.append(
                 document.createElement('br'),
-                createToggle('残業見込：' + savingTime, summary, 'js-saving-time')
+                createToggle('超過見込：' + savingTime, summary, 'js-saving-time'),
+                document.createElement('br'),
+                createToggle('残業見込：' + overtime, summary, 'js-overtime')
             );
         }
     }
@@ -207,7 +210,7 @@ function createSummaryRows(s) {
     }
     if(s.remainingDays > 0) {
         rows.push(['未消化の平日', s.remainingDays + '日']);
-        rows.push(['8h で埋めた場合の見込み', getHourMinuterStr(s.projected) + '時間']);
+        rows.push(['残りの平日を各8時間とした月末見込', getHourMinuterStr(s.projected) + '時間']);
     }
 
     const box = mk('span', 'display:block;');
